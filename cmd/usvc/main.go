@@ -1,17 +1,17 @@
 package main
 
 import (
-	"encoding/json"
 	"log"
 	"net/http"
+
+	"github.com/yaxarax/usvc/internal/httpjson"
 )
 
 func main() {
 	http.HandleFunc("GET /", func(w http.ResponseWriter, r *http.Request) {
-		w.Header().Set("Content-Type", "application/json; charset=utf-8")
-		_ = json.NewEncoder(w).Encode(map[string]any{
+		httpjson.Write(w, http.StatusOK, map[string]any{
 			"status":  "ok",
-			"code":    200,
+			"code":    http.StatusOK,
 			"message": "Welcome to USVC!",
 		})
 	})
